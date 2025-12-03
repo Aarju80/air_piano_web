@@ -47,7 +47,13 @@ function playChord(name) {
 
 // Update LED UI
 function setLed(ledEl, on, label) {
-  ledEl.textContent = label;
+  const chordLabels = {
+    'led-index': 'Em',
+    'led-middle': 'D',
+    'led-ring': 'C'
+  };
+  const chordName = chordLabels[ledEl.id];
+  ledEl.innerHTML = `${label}<span>${chordName}</span>`;
   if (on) {
     ledEl.classList.add('active');
     ledEl.classList.remove('off');
@@ -93,9 +99,9 @@ function onResults(results) {
 
   if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
     for (const landmarks of results.multiHandLandmarks) {
-      // Draw connections and landmarks
-      drawConnectors(canvasCtx, landmarks, HAND_CONNECTIONS, {color: '#00FF7F', lineWidth: 2});
-      drawLandmarks(canvasCtx, landmarks, {color: '#00FFFF', lineWidth: 1});
+      // Draw connections and landmarks with custom colors
+      drawConnectors(canvasCtx, landmarks, HAND_CONNECTIONS, {color: '#00d9ff', lineWidth: 3});
+      drawLandmarks(canvasCtx, landmarks, {color: '#b794f6', lineWidth: 2, radius: 4});
 
       // Detect fingers state (index, middle, ring)
       const isIndexUp = fingerUp(landmarks, 8, 6);
@@ -113,17 +119,17 @@ function onResults(results) {
       prev.ring = isRingUp;
 
       // Update UI LEDs
-      setLed(ledIndex, isIndexUp, `Index: ${isIndexUp ? 'Up' : 'Down'}`);
-      setLed(ledMiddle, isMiddleUp, `Middle: ${isMiddleUp ? 'Up' : 'Down'}`);
-      setLed(ledRing, isRingUp, `Ring: ${isRingUp ? 'Up' : 'Down'}`);
+      setLed(ledIndex, isIndexUp, `Index Finger`);
+      setLed(ledMiddle, isMiddleUp, `Middle Finger`);
+      setLed(ledRing, isRingUp, `Ring Finger`);
     }
-    statusEl.textContent = 'Hand detected';
+    statusEl.textContent = '🎵 Hand detected — Play some music!';
   } else {
-    statusEl.textContent = 'No hand';
+    statusEl.textContent = '👋 Show your hand to the camera';
     // reset UI and prev
-    setLed(ledIndex, false, 'Index: —');
-    setLed(ledMiddle, false, 'Middle: —');
-    setLed(ledRing, false, 'Ring: —');
+    setLed(ledIndex, false, 'Index Finger');
+    setLed(ledMiddle, false, 'Middle Finger');
+    setLed(ledRing, false, 'Ring Finger');
     prev.index = prev.middle = prev.ring = false;
   }
 
@@ -133,7 +139,7 @@ function onResults(results) {
 // Start camera when user clicks (helps autoplay audio policies)
 startBtn.addEventListener('click', async () => {
   startBtn.disabled = true;
-  statusEl.textContent = 'Starting camera... (allow camera access)';
+  statusEl.textContent = '📹 Starting camera... (allow camera access)';
   try {
     camera = new Camera(videoElement, {
       onFrame: async () => {
@@ -143,10 +149,10 @@ startBtn.addEventListener('click', async () => {
       height: 720
     });
     camera.start();
-    statusEl.textContent = 'Camera started — show your hand';
+    statusEl.textContent = '✨ Camera started — Show your hand!';
   } catch (err) {
     console.error('Camera start failed', err);
-    statusEl.textContent = 'Failed to start camera: ' + (err.message || err);
+    statusEl.textContent = '❌ Failed to start camera: ' + (err.message || err);
     startBtn.disabled = false;
   }
 });
@@ -156,5 +162,5 @@ document.addEventListener('click', () => { if (!camera) startBtn.disabled = fals
 
 // Inform user to interact on load (for autoplay audio)
 window.addEventListener('load', () => {
-  statusEl.textContent = 'Click "Start Camera" to begin. (Audio may require a user gesture.)';
+  statusEl.textContent = '🎹 Click "Start Camera" to begin playing';
 });
