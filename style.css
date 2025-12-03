@@ -1,0 +1,80 @@
+:root {
+  --bg: #0f1724;
+  --card: #0b1220;
+  --accent: #7dd3fc;
+  --muted: #94a3b8;
+  --good: #86efac;
+  --bad: #fca5a5;
+  --panel: rgba(255,255,255,0.03);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), #071229);
+  color: #e6eef7;
+  font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+header { text-align: center; margin-bottom: 12px; }
+h1 { margin: 0; font-size: 1.5rem; }
+p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+main { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+
+.video-wrap {
+  position: relative;
+  width: 640px;
+  max-width: 90vw;
+  background: var(--panel);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+#video, #output {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.controls {
+  width: 280px;
+  max-width: 90vw;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+}
+
+#status { color: var(--muted); margin-bottom: 10px; }
+.leds { display: grid; gap: 8px; margin-bottom: 12px; }
+.led {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:0.95rem;
+}
+
+.led.active { background: linear-gradient(90deg, rgba(125,211,252,0.12), rgba(34,211,238,0.06)); color: var(--good); }
+.led.off { color: var(--muted); }
+
+button#startBtn {
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(90deg,#0891b2,#06b6d4);
+  border: none;
+  border-radius: 8px;
+  color: #022;
+  font-weight: 600;
+  cursor: pointer;
+}
+button#startBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.help { display:block; text-align:center; margin-top:10px; color:var(--muted); text-decoration:none; }

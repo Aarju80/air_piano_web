@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Air Piano — MediaPipe Hands</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Air Piano — Hand Chord Player</h1>
+    <p>Raise index / middle / ring finger to play Em / D / C chords</p>
+  </header>
+
+  <main>
+    <div class="video-wrap">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="output"></canvas>
+    </div>
+
+    <div class="controls">
+      <div id="status">Loading MediaPipe...</div>
+      <div class="leds">
+        <div id="led-index" class="led">Index: —</div>
+        <div id="led-middle" class="led">Middle: —</div>
+        <div id="led-ring" class="led">Ring: —</div>
+      </div>
+      <button id="startBtn">Start Camera</button>
+      <a href="README.md" target="_blank" class="help">README</a>
+    </div>
+  </main>
+
+  <!-- MediaPipe libs -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
